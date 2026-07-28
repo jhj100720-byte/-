@@ -1,30 +1,28 @@
-# AI 피트니스 코치 (Vercel + Gemini API + React)
+# AI Fitness App (React + Vercel Serverless + Gemini API)
 
-이 프로젝트는 Gemini API를 활용하여 신체 정보 기반 운동 추천 및 운동기구 카메라 인식 기능을 제공하는 웹 애플리케이션입니다.
+이 프로젝트는 사용자 신체정보(체중, 키, 나이)에 따른 맞춤 운동 추천 기능 및 카메라를 통한 운동기구 인식/설명 기능을 제공합니다.
 
-## 주요 기능
-1. **신체 맞춤 운동 추천**: 연령, 키, 체중을 입력하면 AI가 적절한 운동 루틴과 횟수/세트를 안내합니다.
-2. **운동기구 이미지 분석**: 운동기구 사진을 촬영하거나 업로드하면 해당 기구의 설명, 운동 효과, 주의사항을 알려줍니다.
-3. **서버리스 API 보안**: Gemini API 키는 Vercel Serverless Function (`/api/generate.js`)을 통해 안전하게 보호됩니다.
+## 🚀 사용법 및 Vercel 배포 방법
 
-## 실행 방법
-
-### 로컬 개발
-1. 패키지 설치:
+1. **파일 압축 해제** 후 해당 폴더로 이동합니다.
+2. **GitHub에 업로드**:
    ```bash
-   npm install
+   git init
+   git add .
+   git commit -m "Initial commit"
+   git remote add origin <your-github-repo-url>
+   git push -u origin main
    ```
-2. `.env.local` 파일 생성 후 Gemini API 키 설정:
-   ```env
-   GEMINI_API_KEY=your_actual_api_key
-   ```
-3. 개발 서버 실행:
-   ```bash
-   npm run dev
-   ```
+3. **Vercel 연동**:
+   - Vercel 대시보드(https://vercel.com)에서 **New Project** 클릭 후 GitHub 리포지토리를 연결합니다.
+   - **Environment Variables** 메뉴에서 다음 환경변수를 설정합니다:
+     - **Key**: `GEMINI_API_KEY`
+     - **Value**: Gemini API 키
+   - **Deploy** 버튼을 클릭하여 배포를 완료합니다.
 
-## Vercel 배포
-1. GitHub 리포지토리에 코드를 푸시합니다.
-2. Vercel에 프로젝트를 연결합니다.
-3. Vercel 프로젝트 설정의 **Environment Variables**에 `GEMINI_API_KEY`를 등록합니다.
-4. 배포를 진행합니다.
+## 💻 로컬 개발 환경 실행
+
+```bash
+npm install
+npm run dev
+```
